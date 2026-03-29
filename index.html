@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسالة للمحارب/ة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--teal:#0F766E;--pink:#9D174D;--blue:#1E3A8A;--yellow:#A16207;--cream:#FFFDF7;--dark:#0F172A;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:'Cairo',sans-serif;}
+  html,body{width:100%;min-height:100%;overflow-x:hidden;overflow-y:auto;}
+  body{margin:0;direction:rtl;background:linear-gradient(180deg,#0F766E 0%,#1E3A8A 48%,#9D174D 100%);color:#fff;}
+  .app{max-width:560px;margin:0 auto;min-height:100vh;padding:16px;display:flex;flex-direction:column;gap:16px;}
+  .glass{border-radius:30px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);box-shadow:0 16px 40px rgba(0,0,0,.18);padding:18px;}
+  .header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+  .badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:rgba(255,255,255,.15);padding:8px 14px;font-size:14px;font-weight:700;margin-bottom:10px;}
+  h1{margin:0;font-size:2.2rem;line-height:1.15;}
+  .header-text{margin-top:10px;font-size:17px;line-height:1.8;color:rgba(255,255,255,.94);}
+  .hero{border-radius:24px;background:rgba(255,255,255,.15);padding:10px 14px;font-size:3rem;box-shadow:0 8px 18px rgba(0,0,0,.14);flex-shrink:0;}
+  .support-card{border-radius:22px;background:rgba(255,255,255,.10);padding:14px;font-size:16px;line-height:1.85;color:#fff;margin-bottom:10px;}
+  .main-panel{border-radius:30px;background:var(--cream);color:var(--dark);box-shadow:0 18px 36px rgba(0,0,0,.18);padding:18px;}
+  .mode-grid,.actions,.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .btn{border:none;border-radius:26px;padding:18px 16px;font-size:20px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.14);font-family:'Cairo',sans-serif;}
+  .btn:active{transform:scale(.98)}
+  .card{border-radius:24px;background:#fff;padding:18px;box-shadow:0 4px 12px rgba(0,0,0,.05);margin-bottom:16px;}
+  .soft-card{border-radius:24px;background:#f8fafc;padding:18px;margin-bottom:16px;}
+  .label{display:block;font-size:17px;font-weight:700;color:#475569;margin-bottom:10px;}
+  .prompt-btn{width:100%;border:1px solid #E2E8F0;border-radius:18px;padding:16px;font-size:16px;font-weight:600;background:#fff;color:var(--dark);text-align:right;cursor:pointer;margin-bottom:8px;font-family:'Cairo',sans-serif;}
+  .prompt-btn.active{background:var(--blue);border-color:var(--blue);color:#fff;}
+  .prompt-btn:active{transform:scale(.98)}
+  input,textarea{width:100%;border-radius:22px;border:1px solid #cbd5e1;padding:18px;font-size:19px;color:#1f2937;outline:none;font-family:'Cairo',sans-serif;background:#fff;}
+  textarea{min-height:220px;line-height:1.95;resize:vertical;}
+  .helper,.body-text,.preview-text,.footer-text{font-size:16px;line-height:1.9;color:#475569;}
+  .dashed{border-radius:24px;border:2px dashed var(--yellow);background:#fffaf0;padding:18px;margin-bottom:16px;}
+  .dashed-title{font-size:19px;font-weight:700;color:var(--pink);}
+  .section-title{font-size:21px;font-weight:700;color:var(--blue);margin-bottom:8px;}
+  .tool-title{font-size:19px;font-weight:700;color:var(--blue);margin-bottom:10px;}
+  .colors{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;}
+  .color-btn{width:44px;height:44px;border-radius:50%;border:4px solid #fff;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.1);}
+  .color-btn.active{border-color:var(--dark)}
+  .color-btn:active{transform:scale(.95)}
+  .small-btn{border:none;border-radius:18px;padding:14px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;font-family:'Cairo',sans-serif;}
+  .small-btn:active{transform:scale(.98)}
+  .stickers{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;}
+  .sticker-btn{border:1px solid #E2E8F0;background:#f8fafc;border-radius:18px;padding:10px 12px;font-size:28px;cursor:pointer;}
+  .sticker-btn:active{transform:scale(.95)}
+  .canvas-wrap{overflow:hidden;border-radius:26px;border:4px solid #E2E8F0;background:#fff;margin-top:8px;}
+  canvas{display:block;width:100%;height:300px;touch-action:none;background:#fff;}
+  .preview-banner{border-radius:28px;padding:20px;color:#fff;box-shadow:0 16px 28px rgba(0,0,0,.16);background:linear-gradient(135deg,var(--teal),var(--blue));}
+  .preview-row{display:flex;align-items:center;gap:12px;}
+  .preview-icon{border-radius:18px;background:rgba(255,255,255,.15);padding:12px;font-size:34px;line-height:1;}
+  .preview-small{font-size:15px;color:rgba(255,255,255,.82);}
+  .preview-big{font-size:2rem;font-weight:700;margin-top:4px;}
+  .letter-box{margin-top:16px;border-radius:24px;background:#fff;padding:20px;box-shadow:0 4px 12px rgba(0,0,0,.05);}
+  .letter-content{font-size:20px;line-height:2.1;color:#1f2937;white-space:pre-wrap;}
+  .save-note{margin-top:16px;border-radius:18px;background:#f8fafc;padding:14px;text-align:center;font-size:16px;font-weight:700;color:#475569;}
+  .footer{border-radius:28px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:18px;text-align:center;color:rgba(255,255,255,.94);font-size:16px;line-height:1.9;}
+  @media(max-width:480px){.app{padding:12px}h1{font-size:1.9rem}.mode-grid,.actions,.tool-grid{grid-template-columns:1fr}.btn{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="glass">
+    <div class="header-top">
+      <div>
+        <div class="badge">❤️ لعائلات المحاربين | طوارئ</div>
+        <h1>رسالة للمحارب/ة</h1>
+        <div class="header-text">مكان لكتابة ورسم رسالة محبة، وبيت، وشوق وتعزيز — للحفظ والإرسال من الهاتف.</div>
+      </div>
+      <div class="hero">💌</div>
+    </div>
+  </header>
+
+  <section class="glass">
+    <div class="section-title" style="color:white;margin-bottom:10px">ماذا يمكن للرسالة أن تحمل؟</div>
+    <div class="support-card">💔 الشوق، القلق، التعب وعدم اليقين — دون إثقال كاهل المحارب/ة.</div>
+    <div class="support-card">🏠 شعور البيت، القرب، الانتماء وذكرى عائلية صغيرة يمكن حملها للطريق.</div>
+    <div class="support-card">🎨 رسمة صغيرة، قلب، رمز عائلي أو لون يشعر كحضن من بُعد.</div>
+  </section>
+
+  <main class="main-panel" id="mainPanel"></main>
+
+  <div class="footer">حتى في زمن الشوق والعبء وعدم اليقين — بضع كلمات مرسومة أو مكتوبة يمكنها أن تكون حضناً يسافر بعيداً.</div>
+</div>
+
+<script>
+var guidedPrompts=[
+  "ما الذي أريد للمحارب/ة شعوره مني الآن؟",
+  "أي ذكرى عائلية تمنحنا القوة حتى عن بُعد؟",
+  "ماذا أريد أن أقول عن الشوق والفخر والمحبة دون إثقال؟",
+  "أي رسالة صغيرة من البيت، الثبات والأمل أريد إرسالها؟",
+  "ماذا كنت أريد أن أذكّره/ذكّرها عن القوى الموجودة فيه/بها؟"
+];
+var stickers=["❤️","🏠","🌈","⭐","🫶","🌻","☀️","💙","🕊️","🎗️"];
+var colors=["#0F766E","#9D174D","#1E3A8A","#A16207","#F97316","#7C3AED","#111827","#FFFFFF"];
+
+var mode="guided",selectedPrompt=0,toName="",fromName="",message="",showPreview=false;
+var tool="brush",brushColor=colors[0],brushSize=6,saveNote="";
+var drawing=false,lastPoint=null,drawingDataUrl=null;
+var breathInterval=null;
+
+var mainPanel=document.getElementById("mainPanel");
+
+function helperText(){
+  return mode==="guided"?"يمكن كتابة جمل قليلة فقط: محبة، تعزيز، ذكرى، بيت، فخر، أمل.":"يمكن الكتابة بحرية، كما يطلب القلب الآن.";
+}
+
+function buildLetterText(){
+  var hello=toName?"إلى "+toName+",":"إلى محاربي/محاربتي العزيز/ة،";
+  var sign=fromName?"\n\nبالمحبة،\n"+fromName:"\n\nبمحبة كبيرة،";
+  return hello+"\n\n"+(message||"هنا ستظهر الرسالة التي كتبتموها.")+sign;
+}
+
+function escapeHtml(str){
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function saveStateFromInputs(){
+  var toEl=document.getElementById("toName");
+  var fromEl=document.getElementById("fromName");
+  var msgEl=document.getElementById("message");
+  if(toEl)toName=toEl.value;
+  if(fromEl)fromName=fromEl.value;
+  if(msgEl)message=msgEl.value;
+  var drawCanvas=document.getElementById("drawCanvas");
+  if(drawCanvas&&drawCanvas.width){drawingDataUrl=drawCanvas.toDataURL("image/png");}
+}
+
+function restoreDrawing(){
+  var drawCanvas=document.getElementById("drawCanvas");
+  if(!drawCanvas||!drawingDataUrl)return;
+  var ctx=drawCanvas.getContext("2d");if(!ctx)return;
+  var img=new Image();
+  img.onload=function(){
+    ctx.clearRect(0,0,drawCanvas.width,drawCanvas.height);
+    ctx.fillStyle="#FFFFFF";ctx.fillRect(0,0,drawCanvas.width,drawCanvas.height);
+    ctx.drawImage(img,0,0,drawCanvas.width,drawCanvas.height);
+  };
+  img.src=drawingDataUrl;
+}
+
+function resetAll(){
+  mode="guided";selectedPrompt=0;toName="";fromName="";message="";
+  showPreview=false;tool="brush";brushColor=colors[0];brushSize=6;saveNote="";drawingDataUrl=null;
+  render();setTimeout(clearCanvas,50);
+}
+
+function setMode(newMode){saveStateFromInputs();mode=newMode;render();}
+function setPrompt(i){saveStateFromInputs();selectedPrompt=i;render();}
+function setTool(newTool){tool=newTool;render();}
+function setColor(c){brushColor=c;tool="brush";render();}
+
+function setBrushSize(v){
+  brushSize=Number(v);
+  var sizeLabel=document.getElementById("brushSizeLabel");
+  if(sizeLabel)sizeLabel.textContent=String(brushSize);
+}
+
+function addSticker(s){
+  saveStateFromInputs();
+  message=message?message+" "+s:s;
+  render();
+}
+
+function resizeCanvas(){
+  var canvas=document.getElementById("drawCanvas");
+  var wrap=document.getElementById("canvasWrap");
+  if(!canvas||!wrap)return;
+  var prev=document.createElement("canvas");
+  prev.width=canvas.width||0;prev.height=canvas.height||0;
+  var prevCtx=prev.getContext("2d");
+  if(prevCtx&&canvas.width&&canvas.height){prevCtx.drawImage(canvas,0,0);}
+  var width=Math.max(Math.floor(wrap.clientWidth),280);
+  var height=300;
+  var dpr=Math.max(window.devicePixelRatio||1,1);
+  canvas.style.width=width+"px";canvas.style.height=height+"px";
+  canvas.width=Math.floor(width*dpr);canvas.height=Math.floor(height*dpr);
+  var ctx=canvas.getContext("2d");if(!ctx)return;
+  ctx.setTransform(1,0,0,1,0,0);ctx.scale(dpr,dpr);
+  ctx.fillStyle="#FFFFFF";ctx.fillRect(0,0,width,height);
+  if(prev.width&&prev.height){ctx.drawImage(prev,0,0,prev.width,prev.height,0,0,width,height);}
+  else{restoreDrawing();}
+}
+
+function getPoint(event){
+  var canvas=document.getElementById("drawCanvas");
+  if(!canvas)return{x:0,y:0};
+  var rect=canvas.getBoundingClientRect();
+  var touch=event.touches&&event.touches[0];
+  var clientX=touch?touch.clientX:event.clientX;
+  var clientY=touch?touch.clientY:event.clientY;
+  return{x:clientX-rect.left,y:clientY-rect.top};
+}
+
+function drawLine(from,to){
+  var canvas=document.getElementById("drawCanvas");
+  if(!canvas)return;
+  var ctx=canvas.getContext("2d");if(!ctx)return;
+  ctx.beginPath();ctx.lineCap="round";ctx.lineJoin="round";
+  ctx.lineWidth=brushSize;ctx.strokeStyle=tool==="eraser"?"#FFFFFF":brushColor;
+  ctx.moveTo(from.x,from.y);ctx.lineTo(to.x,to.y);ctx.stroke();
+}
+
+function startDraw(event){
+  event.preventDefault();drawing=true;
+  var p=getPoint(event);lastPoint=p;drawLine(p,p);
+}
+function moveDraw(event){
+  if(!drawing||!lastPoint)return;event.preventDefault();
+  var p=getPoint(event);drawLine(lastPoint,p);lastPoint=p;
+}
+function endDraw(){
+  drawing=false;lastPoint=null;
+  var drawCanvas=document.getElementById("drawCanvas");
+  if(drawCanvas&&drawCanvas.width){drawingDataUrl=drawCanvas.toDataURL("image/png");}
+}
+
+function bindCanvasEvents(){
+  var canvas=document.getElementById("drawCanvas");
+  if(!canvas)return;
+  canvas.addEventListener("mousedown",startDraw);
+  canvas.addEventListener("mousemove",moveDraw);
+  canvas.addEventListener("mouseup",endDraw);
+  canvas.addEventListener("mouseleave",endDraw);
+  canvas.addEventListener("touchstart",startDraw,{passive:false});
+  canvas.addEventListener("touchmove",moveDraw,{passive:false});
+  canvas.addEventListener("touchend",endDraw);
+  resizeCanvas();restoreDrawing();
+}
+
+function clearCanvas(){
+  var canvas=document.getElementById("drawCanvas");
+  if(!canvas)return;
+  var ctx=canvas.getContext("2d");if(!ctx)return;
+  ctx.fillStyle="#FFFFFF";ctx.fillRect(0,0,canvas.width,canvas.height);
+  drawingDataUrl=canvas.toDataURL("image/png");
+}
+
+function goPreview(){saveStateFromInputs();showPreview=true;render();}
+function backToEdit(){showPreview=false;render();setTimeout(bindCanvasEvents,50);}
+
+function renderPreviewCanvas(){
+  var target=document.getElementById("previewCanvas");if(!target)return;
+  var dpr=Math.max(window.devicePixelRatio||1,1);
+  var width=Math.max(Math.floor((target.parentElement.clientWidth||280)-8),280);
+  var height=300;
+  target.style.width=width+"px";target.style.height=height+"px";
+  target.width=Math.floor(width*dpr);target.height=Math.floor(height*dpr);
+  var ctx=target.getContext("2d");if(!ctx)return;
+  ctx.setTransform(1,0,0,1,0,0);ctx.scale(dpr,dpr);
+  ctx.fillStyle="#FFFFFF";ctx.fillRect(0,0,width,height);
+  if(drawingDataUrl){
+    var img=new Image();
+    img.onload=function(){ctx.drawImage(img,0,0,width,height);};
+    img.src=drawingDataUrl;
+  }
+}
+
+function saveToPhone(){
+  var previewCanvas=document.getElementById("previewCanvas");if(!previewCanvas)return;
+  var exportCanvas=document.createElement("canvas");
+  exportCanvas.width=1080;exportCanvas.height=1600;
+  var ctx=exportCanvas.getContext("2d");if(!ctx)return;
+  ctx.fillStyle="#FFFDF7";ctx.fillRect(0,0,1080,1600);
+  ctx.fillStyle="#1E3A8A";ctx.font="bold 52px Arial";ctx.textAlign="right";
+  var hello=toName?"إلى "+toName:"إلى محاربي/محاربتي";
+  ctx.fillText(hello,1000,120);
+  ctx.fillStyle="#334155";ctx.font="38px Arial";
+  var lines=buildLetterText().split("\n");var y=210;
+  lines.forEach(function(line){ctx.fillText(line||" ",1000,y);y+=60;});
+  ctx.drawImage(previewCanvas,120,980,840,420);
+  ctx.fillStyle="#9D174D";ctx.font="28px Arial";
+  ctx.fillText("رسالة للمحارب/ة | عائلات المحاربين",1000,1510);
+  var dataURL=exportCanvas.toDataURL("image/png");
+  var popup=window.open("","_blank");
+  if(popup){
+    popup.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>حفظ الرسالة</title><style>body{margin:0;background:#0f172a;color:#fff;font-family:Cairo,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center}.wrap{max-width:720px;width:100%}img{max-width:100%;border-radius:18px;box-shadow:0 10px 30px rgba(255,255,255,.12)}p{font-size:20px;line-height:1.8}.dl{display:inline-block;margin-top:18px;background:#0F766E;color:#fff;text-decoration:none;padding:14px 22px;border-radius:14px;font-weight:700}</style></head><body><div class="wrap"><img src="'+dataURL+'" alt="رسالتكم"/><p>في الهاتف: اضغلوا ضغطاً طويلاً على الصورة لحفظها.</p><a class="dl" href="'+dataURL+'" download="message-to-fighter.png">تنزيل الصورة</a></div></body></html>');
+    popup.document.close();
+    saveNote="تم فتح الرسالة للحفظ";
+  }else{window.location.href=dataURL;saveNote="تم فتح الصورة للحفظ";}
+  render();
+  setTimeout(function(){saveNote="";render();},2200);
+}
+
+function buildModeGrid(){
+  return '<div class="mode-grid" style="margin-bottom:16px">'
+    +'<button class="btn" style="background:'+(mode==="guided"?"var(--pink)":"var(--blue)")+'" onclick="setMode(\'guided\')">✨ كتابة موجّهة</button>'
+    +'<button class="btn" style="background:'+(mode==="free"?"var(--pink)":"var(--blue)")+'" onclick="setMode(\'free\')">✍️ كتابة حرة</button>'
+    +'</div>';
+}
+
+function buildPrompts(){
+  if(mode!=="guided")return "";
+  var h='<div class="soft-card"><div class="section-title" style="color:var(--pink)">أفكار للبداية</div>';
+  guidedPrompts.forEach(function(prompt,i){
+    h+='<button class="prompt-btn'+(selectedPrompt===i?" active":"")+'" onclick="setPrompt('+i+')">'+prompt+'</button>';
+  });
+  h+='</div>';
+  return h;
+}
+
+function buildColorsHtml(){
+  return colors.map(function(c){
+    return'<button class="color-btn'+(brushColor===c&&tool==="brush"?" active":"")+'" style="background:'+c+'" onclick="setColor(\''+c+'\')"></button>';
+  }).join("");
+}
+
+function renderEditor(){
+  mainPanel.innerHTML=buildModeGrid()+buildPrompts()
+    +'<div class="card"><label class="label">لمن نكتب؟</label>'
+    +'<input id="toName" value="'+escapeHtml(toName)+'" placeholder="مثلاً: لأمّي، لأبي، لأوري، لنوعة" /></div>'
+    +'<div class="card"><div class="label">'+(mode==="guided"?"يمكن الكتابة حسب الفكرة التي اخترتموها":"اكتبوا بحرية من القلب")+'</div>'
+    +(mode==="guided"?'<div class="soft-card" style="margin-bottom:12px"><div class="body-text"><strong>فكرة موجّهة:</strong> '+guidedPrompts[selectedPrompt]+'</div></div>':'')
+    +'<div class="helper" style="margin-bottom:10px">'+helperText()+'</div>'
+    +'<textarea id="message" placeholder="اكتبوا هنا الرسالة...">'+escapeHtml(message)+'</textarea></div>'
+    +'<div class="card"><label class="label">من يرسل الرسالة؟</label>'
+    +'<input id="fromName" value="'+escapeHtml(fromName)+'" placeholder="مثلاً: أمي، أبي، الأطفال، العائلة في البيت" /></div>'
+    +'<div class="card"><div class="tool-title">🎨 منطقة رسم صغيرة</div>'
+    +'<div class="colors">'+buildColorsHtml()+'</div>'
+    +'<div class="tool-grid" style="margin-bottom:12px">'
+    +'<button class="small-btn" style="background:'+(tool==="brush"?"var(--pink)":"var(--blue)")+'" onclick="setTool(\'brush\')">🖌️ فرشاة</button>'
+    +'<button class="small-btn" style="background:'+(tool==="eraser"?"var(--pink)":"var(--blue)")+'" onclick="setTool(\'eraser\')">🧽 ممحاة</button>'
+    +'</div>'
+    +'<div class="label" style="font-size:15px">سُمك الخط: <span id="brushSizeLabel">'+brushSize+'</span></div>'
+    +'<input id="brushSizeRange" type="range" min="2" max="18" value="'+brushSize+'" oninput="setBrushSize(this.value)" style="width:100%;margin-bottom:14px" />'
+    +'<div class="stickers">'+stickers.map(function(s){return'<button class="sticker-btn" onclick="addSticker(\''+s+'\')">'+s+'</button>';}).join("")+'</div>'
+    +'<div class="canvas-wrap" id="canvasWrap"><canvas id="drawCanvas"></canvas></div>'
+    +'<button class="small-btn" style="background:var(--teal);margin-top:14px" onclick="clearCanvas()">مسح الرسم</button>'
+    +'</div>'
+    +'<div class="dashed"><div class="dashed-title">مهم أن نتذكر</div>'
+    +'<div class="helper" style="margin-top:10px">لا يلزم الكتابة بشكل مثالي. حتى بضع كلمات قصيرة، قلب مرسوم صغير، أو رسالة بيت ومحبة — يمكن أن تكون ذات معنى كبير للمحارب/ة.</div>'
+    +'</div>'
+    +'<div class="actions">'
+    +'<button class="btn" style="background:var(--pink)" onclick="goPreview()">👁️ معاينة</button>'
+    +'<button class="btn" style="background:var(--teal)" onclick="resetAll()">↺ إعادة ضبط</button>'
+    +'</div>';
+  setTimeout(bindCanvasEvents,50);
+}
+
+function renderPreview(){
+  mainPanel.innerHTML=
+    '<div class="preview-banner"><div class="preview-row"><div class="preview-icon">💛</div><div>'
+    +'<div class="preview-small">معاينة الرسالة</div>'
+    +'<div class="preview-big">بيت، محبة وتعزيز من بُعد</div></div></div>'
+    +'<div class="preview-text" style="margin-top:12px;color:rgba(255,255,255,.95)">يمكن حفظ الرسالة كصورة وإرسالها من الهاتف.</div></div>'
+    +'<div class="letter-box"><div class="letter-content">'+escapeHtml(buildLetterText())+'</div></div>'
+    +'<div class="canvas-wrap" style="margin-top:16px"><canvas id="previewCanvas"></canvas></div>'
+    +(saveNote?'<div class="save-note">'+saveNote+'</div>':'')
+    +'<div class="actions" style="margin-top:16px">'
+    +'<button class="btn" style="background:var(--blue)" onclick="backToEdit()">رجوع للتحرير</button>'
+    +'<button class="btn" style="background:var(--teal)" onclick="saveToPhone()">⬇️ حفظ للهاتف</button>'
+    +'</div>';
+  setTimeout(renderPreviewCanvas,50);
+}
+
+function render(){if(showPreview)renderPreview();else renderEditor();}
+
+window.addEventListener("resize",function(){if(!showPreview)resizeCanvas();else renderPreviewCanvas();});
+
+render();
+</script>
+</body>
+</html>
